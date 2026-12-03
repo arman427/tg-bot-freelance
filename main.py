@@ -1,10 +1,11 @@
 import asyncio
 import html
 import time
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
 from aiogram import Bot, Dispatcher, F
-from aiogram.types import Message, CallbackQuery
+from aiogram.types import Message, CallbackQuery, FSInputFile
 from aiogram.filters import CommandStart
 from aiogram.enums import ParseMode
 from aiogram.client.default import DefaultBotProperties
@@ -56,6 +57,12 @@ async def show_service_handler(callback: CallbackQuery) -> None:
     await callback.answer()
 
 
+def _photo(value: str):
+    if value.startswith(("http://", "https://")):
+        return value
+    return FSInputFile(Path(__file__).parent / value)
+
+
 @dp.callback_query(F.data.startswith("portfolio:"))
 async def show_portfolio_handler(callback: CallbackQuery, bot: Bot) -> None:
     key = callback.data.split(":")[1]  # type: ignore
@@ -69,7 +76,7 @@ async def show_portfolio_handler(callback: CallbackQuery, bot: Bot) -> None:
         if item["type"] == "photo":
             await bot.send_photo(
                 chat_id=callback.from_user.id,
-                photo=item["value"],
+                photo=_photo(item["value"]),
                 caption=item.get("caption"),
             )
         else:

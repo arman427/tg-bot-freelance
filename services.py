@@ -69,6 +69,23 @@ PORTFOLIO = {
     "landing": [
         {
             "type": "photo",
+            "value": "portfolio/farfor-desktop.png",
+            "caption": (
+                "<b>Стоматология «Фарфор»</b> — пет-проект\n\n"
+                "Сайт клиники с анимированным первым экраном, каталогом услуг "
+                "и цен по направлениям, слайдером «до/после», врачами, FAQ, "
+                "формой записи и картой. Есть панель администратора для заявок, "
+                "цен и врачей.\n\n"
+                'Демо: <a href="https://arman427.github.io/farfor-dental/">arman427.github.io/farfor-dental</a>'
+            ),
+        },
+        {
+            "type": "photo",
+            "value": "portfolio/farfor-mobile.png",
+            "caption": "Мобильная версия",
+        },
+        {
+            "type": "photo",
             "value": "https://dentist-landing-liart.vercel.app/cases/desktop.png",
             "caption": (
                 "<b>Стоматология «Бриз»</b> — пет-проект\n\n"
